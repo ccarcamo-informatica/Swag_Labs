@@ -1,0 +1,17 @@
+{
+  "name": "automatizar",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {"test:bdd": "bddgen && playwright test"},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
+    "playwright-bdd": "^9.2.1"
+  }
+}

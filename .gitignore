@@ -1,0 +1,31 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+# Variables de entorno y credenciales (¡Muy importante!)
+.env
+.env.*
+!.env.example
+
+# Dependencias de Node.js
+node_modules/
+
+# Archivos generados automáticamente por playwright-bdd
+.features-gen/
+
+# Reportes, videos, capturas y trazas de Playwright
+playwright-report/
+test-results/
+playwright/.cache/
+
+# Archivos compilados o caché de TypeScript
+dist/
+*.tsbuildinfo
+
+# Archivos temporales del sistema operativo y editor
+.DS_Store
+Thumbs.db
