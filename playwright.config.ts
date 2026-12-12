@@ -13,7 +13,7 @@ const testDir = defineBddConfig({
 export default defineConfig({
   testDir,
   reporter: [
-    ['html', { open: 'never' }], // Mantiene el reporte técnico de Playwright
+    ['html', { open: 'never' }], 
     cucumberReporter('json', {
       outputFile: 'cucumber-report/results.json', // Genera los datos para Gerencia
     }),
