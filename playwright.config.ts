@@ -1,5 +1,5 @@
 import { defineConfig } from '@playwright/test';
-import { defineBddConfig } from 'playwright-bdd';
+import { defineBddConfig, cucumberReporter } from 'playwright-bdd';
 import dotenv from 'dotenv';
 import path from 'path';
 
@@ -12,11 +12,15 @@ const testDir = defineBddConfig({
 
 export default defineConfig({
   testDir,
-  reporter: 'html',
+  reporter: [
+    ['html', { open: 'never' }], // Mantiene el reporte técnico de Playwright
+    cucumberReporter('json', {
+      outputFile: 'cucumber-report/results.json', // Genera los datos para Gerencia
+    }),
+  ],
   use: {
     baseURL: process.env.APP_URL,
+    screenshot: 'only-on-failure',
     trace: 'on-first-retry',
   },
 });
-
-

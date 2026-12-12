@@ -1,9 +1,12 @@
 {
-  "name": "automatizar",
+  "name": "plantilla-playwright-bdd",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {"test:bdd": "bddgen && playwright test"},
+  "scripts": {
+    "test:bdd": "bddgen && playwright test",
+    "report:gerencia": "node generar-reporte.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -12,6 +15,7 @@
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.12",
     "dotenv": "^18.0.10",
+    "multiple-cucumber-html-reporter": "^3.8.0",
     "playwright-bdd": "^9.2.1"
   }
 }

@@ -29,3 +29,7 @@ dist/
 # Archivos temporales del sistema operativo y editor
 .DS_Store
 Thumbs.db
+
+# Reportes Cucumber / Gerencia
+cucumber-report/
+reporte-gerencia/
