@@ -22,10 +22,10 @@ require('dotenv').config();
     displayDuration: true,
     hideMetadata: true,
     customData: {
-      projectName: 'Automatización Web BDD',
+      projectName: process.env.APP_NAME || 'Automatización Web BDD',
       environment: process.env.APP_URL || 'QA / Pre-Producción',
       testCycle: `Ejecutado por: ${process.env.QA_TESTER_NAME || 'Equipo QA'}`,
-      release: new Date().toLocaleDateString('es-CL'),
+      release: process.env.APP_VERSION || '1.0.0',
     },
   });
 
