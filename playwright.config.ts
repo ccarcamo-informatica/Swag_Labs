@@ -12,6 +12,7 @@ const testDir = defineBddConfig({
 
 export default defineConfig({
   testDir,
+  workers: 1,
   reporter: [
     ['html', { open: 'never' }], 
     cucumberReporter('json', {
