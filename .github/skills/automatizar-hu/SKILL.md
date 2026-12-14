@@ -1,38 +1,14 @@
 ---
 name: automatizar-hu
-description: Automatiza una Historia de Usuario en Gherkin mapeando el DOM con Playwright MCP y respetando POM + BDD
+description: Automatiza Historias de Usuario en Playwright + TypeScript + BDD (Gherkin) bajo Page Object Model inspeccionando el DOM real con Playwright MCP.
 disable-model-invocation: true
 ---
-
-Actúa como un Ingeniero QA Automation Senior. Lee estrictamente las reglas de arquitectura definidas en `.github/copilot-instructions.md` antes de escribir o modificar cualquier archivo.
-
-Tu tarea es automatizar la Historia de Usuario (HU) en Gherkin que te entregaré a continuación.
-
-Sigue este flujo obligatorio paso a paso:
-
-1. **Inspección real (Playwright MCP):**
-   - Abre la URL configurada en `APP_URL` (revisa `.env` para ver URL y credenciales), inicia sesión y recorre exactamente el flujo descrito en la HU dentro del navegador para mapear los selectores reales (`data-test`, roles, etiquetas o textos).
-   - **No inventes ningún selector.** Verifica que cada elemento exista en vivo.
-
-2. **Feature (`features/`):**
-   - Guarda el escenario en un archivo `.feature` adecuado dentro de `features/` (en español con `# language: es`), o agrégalo a un archivo existente si pertenece a la misma `Característica:`.
-   - Recuerda que solo puede haber una `Característica:` por archivo.
-
-3. **Page Objects (`pages/`):**
-   - Revisa qué clases ya existen en `pages/` (`LoginPage.ts`, `InventoryPage.ts`, `CartPage.ts`, `CheckoutPage.ts`, etc.).
-   - Crea un nuevo Page Object solo si es una pantalla nueva; de lo contrario, amplía los existentes con nuevos `Locator` (`readonly`) y métodos de acción.
-   - **Cero aserciones (`expect`) dentro de `pages/`**.
-
-4. **Steps (`steps/`):**
-   - Revisa todos los archivos existentes en `steps/*.ts` para reutilizar cualquier paso ya definido (como login, navegación al carrito, etc.) sin duplicarlos.
-   - Crea o actualiza el archivo `steps/*.steps.ts` correspondiente conectando los pasos con los métodos de `pages/`.
-   - Si necesitas compartir datos entre pasos de un mismo escenario (por ejemplo, capturar un precio o texto en un `Cuando` para validarlo en un `Entonces`), guárdalo en una variable de contexto del escenario que se reinicie en cada ejecución.
-   - Coloca todas las validaciones (`await expect(...)`) únicamente en los pasos `Then` / `Entonces`.
-
-5. **Validación final:**
-   - Ejecuta en PowerShell `npx bddgen; npx playwright test` y corrige cualquier error de compilación de TypeScript o de ejecución hasta que todas las pruebas pasen en verde.
-
-6. **Mejora continua (Opcional):**
-   - Si durante la automatización de esta HU descubres un patrón técnico nuevo del sistema (ej. manejo de modales, iframes, tiempos de espera especiales o nuevos archivos JSON en `data/`), pregúntame al finalizar si deseo incorporarlo como una nueva regla permanente en `.github/copilot-instructions.md` y en este `SKILL.md`.
----
-**Historia de Usuario a automatizar:**
+Cuando el usuario entregue una Historia de Usuario o escenario Gherkin, sigue estrictamente estos pasos:
+1. **Inspección real con Playwright MCP:** Navega a la `APP_URL` definida en `.env` usando las herramientas MCP de Playwright para mapear los selectores reales (priorizando `getByRole`, `getByLabel`, `getByPlaceholder` y `getByTestId`). Nunca inventes selectores.
+2. **Organización en espejo por página (POM):** Identifica la página o vista principal donde se realiza la acción (ej. `login`, `inventory`, `checkout`). Si `pages/<Pagina>Page.ts` ya existe, agrega los nuevos locators y métodos allí; solo crea un nuevo archivo cuando se trate de una página distinta del sistema.
+3. **Escenarios Gherkin y Multi-Perfil (`Regla:`):**
+   - Escribe o amplía el archivo `features/<pagina>.feature` correspondiente en español (`# language: es`), etiquetando con `@smoke`, `@regresion` o planes específicos. No crees archivos `.feature` separados para acciones que pertenecen a una página ya existente.
+   - Si un mismo `.feature` requiere escenarios ejecutados con distintos perfiles de usuario de `.env` (`APP_USER_1`, `APP_USER_2`, `APP_USER_3`, etc.), divide el archivo usando bloques `Regla:` (`Rule:`), asignando a cada bloque su propio `Antecedentes:` con el paso `Cuando inicia sesión con el perfil "N"`.
+4. **Definición de Pasos (`steps/<pagina>.steps.ts`):** Implementa o amplía los steps en el archivo espejo de esa página, reutilizando los Page Objects y colocando todas las aserciones (`expect`) en los steps. Para login por perfil, lee `process.env[\`APP_USER_${numPerfil}\`]` y `process.env[\`APP_PASSWORD_${numPerfil}\`]`.
+5. **Validación en verde:** Ejecuta `npx bddgen; npx playwright test` en la terminal y corrige cualquier fallo hasta que todos los escenarios pasen.
+6. **Mejora continua (Opcional):** Si durante la automatización descubres un patrón técnico nuevo del sistema (modales, iframes, tiempos de espera especiales o archivos JSON en `data/`), pregúntame al finalizar si deseo incorporarlo como regla permanente en `.github/copilot-instructions.md` y en este `SKILL.md`.
