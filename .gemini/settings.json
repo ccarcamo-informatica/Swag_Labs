@@ -1,0 +1,11 @@
+{
+  "model": {
+    "name": "gemini-3.8-flash"
+  },
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    }
+  }
+}

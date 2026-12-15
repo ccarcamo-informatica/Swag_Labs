@@ -35,3 +35,26 @@ Característica: Compra de productos en Swag Labs
     Escenario: Ordenar productos por precio de menor a mayor
       Cuando selecciona el ordenamiento "Price (low to high)"
       Entonces los productos deberían mostrarse ordenados por precio ascendente
+
+  Regla: Eliminar productos del carro (Perfil 1)
+
+    Antecedentes:
+      Dado que el usuario navega a la página de inicio de sesión
+      Cuando inicia sesión con el perfil "1"
+      Entonces debería acceder al panel principal
+
+    @regresion
+    Escenario: Eliminar una compra del carrito validando precios en detalle
+      Cuando ingresa al producto "Sauce Labs Bolt T-Shirt"
+      Entonces el precio del producto en el detalle debería coincidir con el precio de la lista
+      Cuando lo agrega al carrito
+      Y vuelve a los productos
+      Y ingresa al producto "Sauce Labs Bike Light"
+      Entonces el precio del producto en el detalle debería coincidir con el precio de la lista
+      Cuando lo agrega al carrito
+      Y navega al carrito de compras
+      Y elimina el producto "Sauce Labs Bolt T-Shirt" del carrito
+      Y elimina el producto "Sauce Labs Bike Light" del carrito
+      Y hace clic en continuar comprando
+      Entonces el carrito debería estar vacío
+      Y en el producto "Sauce Labs Bolt T-Shirt" debería mostrarse disponible para agregar al carrito
