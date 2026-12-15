@@ -30,6 +30,6 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Reportes Cucumber / Gerencia
-cucumber-report/
+# Reportes Allure / Gerencia
+allure-results/
 reporte-gerencia/
