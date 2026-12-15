@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test:bdd": "bddgen && playwright test",
-    "report:gerencia": "allure awesome allure-results --single-file -o reporte-gerencia",
-    "test:gerencia": "bddgen && playwright test & npx allure awesome allure-results --single-file -o reporte-gerencia"
-  },
+  "test:bdd": "bddgen && playwright test",
+  "report:gerencia": "allure generate allure-results",
+  "test:gerencia": "bddgen && playwright test & npx allure generate allure-results"
+ },
   "keywords": [],
   "author": "",
   "license": "ISC",
